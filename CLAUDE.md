@@ -49,6 +49,7 @@ WXT convention — each subdirectory/file here becomes a distinct extension page
 - `entrypoints/background.ts` — Service worker. Listens for `chrome.commands.onCommand` (keyboard shortcuts `Ctrl+Shift+1/2`) and triggers clipboard copy via `chrome.scripting.executeScript`.
 - `entrypoints/popup/` — Rendered when the user clicks the toolbar icon. Immediately copies to clipboard on load and renders the `<Popup>` component showing title/URL.
 - `entrypoints/options/` — Options page rendered via `chrome.runtime.openOptionsPage`. Allows users to customize the copy format template.
+- `entrypoints/theme-init.ts` — Unlisted script loaded from the `<head>` of the popup and options pages to apply the saved theme early (inline scripts are blocked by the extension CSP).
 
 ### Source (`components/`)
 
@@ -68,6 +69,18 @@ Shared code used by entrypoints:
 ### pnpm
 
 The project uses pnpm (`packageManager: pnpm@10.30.3`).
+
+## Development Guidelines
+
+- **Language**: All issues, commit messages, PRs, and code comments must be written in English.
+- **Commit messages and PR titles**: Follow [Conventional Commits](https://www.conventionalcommits.org/) (e.g. `feat:`, `fix:`, `chore:`, `build:`, `docs:`).
+- **Before completing any task**, verify all of the following pass:
+  ```bash
+  pnpm lint
+  pnpm typecheck
+  pnpm fmt
+  pnpm test
+  ```
 
 ### Tests
 
