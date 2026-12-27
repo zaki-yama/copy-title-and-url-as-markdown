@@ -2,16 +2,7 @@
 <html>
   <head>
     <meta charset="UTF-8" />
-    <script>
-      chrome.storage.local.get({ theme: "system" }, function (r) {
-        if (
-          r.theme === "dark" ||
-          (r.theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)
-        ) {
-          document.documentElement.classList.add("dark");
-        }
-      });
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

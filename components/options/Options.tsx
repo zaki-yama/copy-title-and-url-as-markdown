@@ -26,6 +26,7 @@ export const Options: React.FC = () => {
     optionalFormat2: "",
     theme: "system",
   });
+  const [isLoaded, setIsLoaded] = useState(false);
   const [showToast, setShowToast] = useState(false);
 
   useEffect(() => {
@@ -37,11 +38,15 @@ export const Options: React.FC = () => {
         optionalFormat2: escapeTabsAndNewLines(savedOptions.optionalFormat2),
         theme: savedOptions.theme,
       });
+      setIsLoaded(true);
     };
     loadOptions();
   }, []);
 
   useEffect(() => {
+    // Until the saved theme is loaded, keep the one applied by theme-init.
+    if (!isLoaded) return;
+
     applyTheme(options.theme);
 
     if (options.theme === "system") {
@@ -50,7 +55,7 @@ export const Options: React.FC = () => {
       mq.addEventListener("change", handler);
       return () => mq.removeEventListener("change", handler);
     }
-  }, [options.theme]);
+  }, [isLoaded, options.theme]);
 
   const handleChange = (key: keyof OptionsType, value: string) => {
     setOptions({ ...options, [key]: value });

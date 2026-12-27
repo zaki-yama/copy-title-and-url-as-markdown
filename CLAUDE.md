@@ -49,6 +49,7 @@ WXT convention — each subdirectory/file here becomes a distinct extension page
 - `entrypoints/background.ts` — Service worker. Listens for `chrome.commands.onCommand` (keyboard shortcuts `Ctrl+Shift+1/2`) and triggers clipboard copy via `chrome.scripting.executeScript`.
 - `entrypoints/popup/` — Rendered when the user clicks the toolbar icon. Immediately copies to clipboard on load and renders the `<Popup>` component showing title/URL.
 - `entrypoints/options/` — Options page rendered via `chrome.runtime.openOptionsPage`. Allows users to customize the copy format template.
+- `entrypoints/theme-init.ts` — Unlisted script loaded from the `<head>` of the popup and options pages to apply the saved theme early (inline scripts are blocked by the extension CSP).
 
 ### Source (`components/`)
 
