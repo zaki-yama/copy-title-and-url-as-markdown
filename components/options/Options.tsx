@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Button } from "../components/ui/button";
-import { Input } from "../components/ui/input";
-import { Label } from "../components/ui/label";
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
 import { unescapeTabsAndNewLines, escapeTabsAndNewLines } from "../util";
 import { INITIAL_OPTION_VALUES } from "../constant";
 import { type Theme, applyTheme } from "../theme";
@@ -29,14 +29,16 @@ export const Options: React.FC = () => {
   const [showToast, setShowToast] = useState(false);
 
   useEffect(() => {
-    chrome.storage.local.get(INITIAL_OPTION_VALUES, (savedOptions) => {
+    const loadOptions = async () => {
+      const savedOptions = (await browser.storage.local.get(INITIAL_OPTION_VALUES)) as OptionsType;
       setOptions({
         format: escapeTabsAndNewLines(savedOptions.format),
         optionalFormat1: escapeTabsAndNewLines(savedOptions.optionalFormat1),
         optionalFormat2: escapeTabsAndNewLines(savedOptions.optionalFormat2),
         theme: savedOptions.theme,
       });
-    });
+    };
+    loadOptions();
   }, []);
 
   useEffect(() => {
@@ -54,18 +56,14 @@ export const Options: React.FC = () => {
     setOptions({ ...options, [key]: value });
   };
 
-  const onSave = () => {
-    chrome.storage.local.set(
-      {
-        format: unescapeTabsAndNewLines(options.format),
-        optionalFormat1: unescapeTabsAndNewLines(options.optionalFormat1),
-        optionalFormat2: unescapeTabsAndNewLines(options.optionalFormat2),
-        theme: options.theme,
-      },
-      () => {
-        setShowToast(true);
-      },
-    );
+  const onSave = async () => {
+    await browser.storage.local.set({
+      format: unescapeTabsAndNewLines(options.format),
+      optionalFormat1: unescapeTabsAndNewLines(options.optionalFormat1),
+      optionalFormat2: unescapeTabsAndNewLines(options.optionalFormat2),
+      theme: options.theme,
+    });
+    setShowToast(true);
   };
 
   return (
