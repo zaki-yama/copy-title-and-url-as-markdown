@@ -29,6 +29,9 @@ jobs:
           node-version: latest
           cache: pnpm
           cache-dependency-path: site/pnpm-lock.yaml
+      # Generates .wxt/tsconfig.json (via postinstall), which the root tsconfig.json
+      # extends. The Astro 7 build in site/ also loads the root tsconfig.json.
+      - run: pnpm install --frozen-lockfile
       - run: pnpm install --frozen-lockfile
         working-directory: site
       - run: pnpm build
